@@ -1,0 +1,9 @@
+{
+  "name": "abobo-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Abobo Confluence College of Health Technology - static website",
+  "dependencies": {
+    "hexo": "^7.3.0"
+  }
+}
