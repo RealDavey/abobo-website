@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programmes | Abobo Health College</title>
+<meta name="description" content="Abobo Confluence College of Health Technology — Kogi Central's first private NBTE-approved health college. 7 ND programmes, hands-on training, NYSC eligibility depends on applicable requirements. Contact admissions to learn more.">
+<meta property="og:title" content="Abobo Health College — Your health career starts here">
+<meta property="og:description" content="NBTE approved • JAMB listed • NYSC eligibility depends on applicable requirements. Study Community Health, Public Health, Med Lab & more.">
+<meta property="og:type" content="website">
+<meta name="theme-color" id="metaTheme" content="#FFFDF6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23c6f531'/%3E%3Cpath d='M12 5v14M5 12h14' stroke='%23101223' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#FFFDF6; --ink:#101223; --card:#FFFFFF; --muted:#5B5E75;
+  --lime:#C6F531; --mint:#34E5A3; --purple:#7C5CFF; --pink:#FF5CA8; --sky:#4CC9F0; --sun:#FFD23F;
+  --hard:#101223; --bordc:#101223;
+  --line:2px solid var(--bordc); --sh:5px 5px 0 var(--hard); --sh2:8px 8px 0 var(--hard); --sh3:3px 3px 0 var(--hard); --shh:7px 7px 0 var(--hard);
+  --r:18px; --disp:'Archivo Black','Arial Black','Helvetica Neue',sans-serif;
+  --body:'Space Grotesk','Segoe UI',system-ui,-apple-system,sans-serif;
+  --bg-prog:#f3edff; --bg-faq:#eaf7fb; --bg-quiz:linear-gradient(160deg,#f2f9cf,#ddf8e9);
+}
+html.dark{
+  --bg:#0E1120; --ink:#EDF0FF; --card:#171C30; --muted:#9CA4CC;
+  --lime:#CDF64B; --mint:#3CE9A4; --purple:#9D86FF; --pink:#FF74B4; --sky:#5BD3F5; --sun:#FFD34E;
+  --bordc:#3A4166;
+  --sh:5px 5px 0 #060812; --sh2:8px 8px 0 #060812; --sh3:3px 3px 0 #060812; --shh:7px 7px 0 #060812;
+  --bg-prog:rgba(19,25,48,.55);
+  --bg-faq:rgba(15,25,44,.55);
+  --bg-quiz:linear-gradient(160deg,rgba(22,36,31,.6),rgba(17,22,40,.6));
+}
+/* ambient aura glows behind the dark canvas */
+html.dark body{background:radial-gradient(1000px 600px at 88% -10%,rgba(124,92,255,.16),transparent 55%),radial-gradient(900px 600px at -8% 28%,rgba(60,233,164,.10),transparent 55%),radial-gradient(800px 500px at 50% 110%,rgba(255,116,180,.08),transparent 55%),var(--bg)}
+html.dark .qopt{background:var(--card)}
+html.dark .btn.ink{box-shadow:var(--sh),0 0 26px rgba(157,134,255,.28)}
+html.dark .btn:hover{box-shadow:var(--shh),0 0 22px rgba(157,134,255,.22)}
+/* bright accent stickers keep dark edges + dark text in dark mode (contrast fix) */
+html.dark .eyebrow,html.dark .logo .mark,html.dark .chip,html.dark .floatcard.f1,html.dark .floatcard.f2,html.dark .btn.lime,html.dark .btn.mint,html.dark .btn.ink,html.dark .faqitem .arrow,html.dark .result .match,html.dark .newscard .ndate,html.dark .reqbox li .ic,html.dark .crow .cic,html.dark .mobilemenu a:nth-child(2n),html.dark .stk:nth-child(2),html.dark .stk:nth-child(3),html.dark .stk:nth-child(4){border-color:var(--hard)}
+html.dark .eyebrow.pp,html.dark .eyebrow.pk,html.dark .chip.hot,html.dark .stk:nth-child(3),html.dark .ctainner{color:#101223}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden;transition:background .3s,color .3s}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+::selection{background:var(--lime);color:#101223}
+h1,h2,h3,.disp{font-family:var(--disp);text-transform:uppercase;letter-spacing:-.02em;line-height:.98;font-weight:400}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:84px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;background:var(--lime);color:#101223;border:2px solid var(--hard);border-radius:999px;padding:8px 16px;box-shadow:var(--sh3)}
+.eyebrow.alt{background:var(--mint)}
+.eyebrow.pp{background:var(--purple);color:#fff}
+.eyebrow.pk{background:var(--pink);color:#fff}
+.h2{font-size:clamp(2rem,5.5vw,3.4rem);margin:18px 0 12px}
+.lead{color:var(--muted);font-size:1.06rem;max-width:640px}
+.center{text-align:center}
+.center .lead{margin:0 auto}
+/* ============ LOADER ============ */
+#loader{position:fixed;inset:0;background:var(--lime);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s,visibility .5s}
+#loader.gone{opacity:0;visibility:hidden}
+#loader .pulse{font-size:3rem;animation:pulse 1s infinite}
+#loader p{font-family:var(--disp);text-transform:uppercase;font-size:1.2rem;color:#101223}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+/* ============ NAV ============ */
+header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:2px solid transparent;transition:border-color .3s}
+header.solid{border-bottom-color:var(--bordc)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 20px;max-width:1160px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .mark{width:44px;height:44px;border-radius:14px;background:var(--lime);border:2px solid var(--hard);box-shadow:var(--sh3);display:grid;place-items:center;font-size:1.35rem;transform:rotate(-4deg)}
+.logo b{font-family:var(--disp);text-transform:uppercase;font-size:.95rem;letter-spacing:-.02em;line-height:1.05;display:block}
+.logo small{display:block;font-weight:600;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.navlinks{display:flex;align-items:center;gap:4px;list-style:none}
+.navlinks a{text-decoration:none;font-weight:600;font-size:.92rem;padding:8px 12px;border-radius:12px;transition:background .2s}
+.navlinks a:hover{background:var(--lime)}
+.navcta{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:.95rem;text-decoration:none;border:var(--line);border-radius:14px;padding:12px 22px;box-shadow:var(--sh);background:var(--card);color:var(--ink);transition:transform .15s,box-shadow .15s,background .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shh)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--hard)}
+.btn.lime{background:var(--lime);color:#101223}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.mint{background:var(--mint);color:#101223}
+.btn.pp{background:var(--purple);color:#fff}
+.btn.big{padding:16px 30px;font-size:1.05rem;border-radius:18px}
+.iconbtn{width:44px;height:44px;border-radius:13px;border:var(--line);background:var(--card);box-shadow:var(--sh3);font-size:1.15rem;display:grid;place-items:center;transition:transform .15s}
+.iconbtn:hover{transform:rotate(-6deg) scale(1.06)}
+#burger{display:none}
+.mobilemenu{display:none;position:fixed;inset:0;z-index:200;background:var(--bg);flex-direction:column;padding:16px 20px 24px;gap:7px}
+.mobilemenu.open{display:flex;overflow-y:auto}
+.mobilemenu a{text-decoration:none;font-family:var(--disp);text-transform:uppercase;font-size:1rem;line-height:1.2;min-height:46px;flex-shrink:0;padding:9px 14px;border:var(--line);border-radius:12px;background:var(--card);box-shadow:var(--sh3);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mobilemenu a:nth-child(2n){background:var(--lime);color:#101223;border-color:var(--hard)}
+.mobilemenu .close{align-self:flex-end;flex-shrink:0;margin-bottom:4px}
+/* ============ HERO ============ */
+.hero{position:relative;padding:64px 0 90px;overflow:hidden}
+.hero .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none}
+.blob.b1{width:340px;height:340px;background:var(--mint);top:-80px;right:-60px}
+.blob.b2{width:280px;height:280px;background:var(--purple);bottom:-60px;left:-80px;opacity:.35}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,6.4vw,4.6rem);margin:20px 0 16px}
+.hero h1 .hl{background:linear-gradient(100deg,var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .limehl{background:var(--lime);padding:0 .18em;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero .sub{color:var(--muted);font-size:1.12rem;max-width:520px;margin-bottom:26px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:26px}
+.stickers{display:flex;flex-wrap:wrap;gap:10px}
+.stk{font-weight:700;font-size:.8rem;border:2px solid var(--bordc);border-radius:999px;padding:7px 14px;background:var(--card);box-shadow:var(--sh3);transform:rotate(-2deg)}
+.stk:nth-child(2){background:var(--sun);color:#101223;border-color:var(--hard);transform:rotate(1.5deg)}
+.stk:nth-child(3){background:var(--pink);color:#fff;transform:rotate(-1deg)}
+.stk:nth-child(4){background:var(--sky);color:#101223;border-color:var(--hard);transform:rotate(2deg)}
+.heroimg{position:relative}
+.heroimg img{border:var(--line);border-radius:26px;box-shadow:var(--sh2);transform:rotate(1.2deg)}
+.floatcard{position:absolute;background:var(--card);border:var(--line);border-radius:16px;box-shadow:var(--sh);padding:10px 16px;font-weight:700;font-size:.85rem;display:flex;gap:8px;align-items:center;animation:floaty 4s ease-in-out infinite}
+.floatcard.f1{top:-18px;left:-14px;background:var(--lime);color:#101223;border-color:var(--hard);transform:rotate(-3deg)}
+.floatcard.f2{bottom:-16px;right:-10px;background:var(--mint);color:#101223;border-color:var(--hard);transform:rotate(2deg);animation-delay:1.2s}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -9px}}
+/* ============ TICKER ============ */
+.ticker{background:var(--ink);color:var(--bg);border-top:var(--line);border-bottom:var(--line);overflow:hidden;padding:13px 0;transform:rotate(-1deg) scale(1.02);margin:10px 0 30px}
+html.dark .ticker{background:#161B30;color:var(--lime);border-color:var(--bordc)}
+.ticktrack{display:flex;gap:38px;white-space:nowrap;font-family:var(--disp);text-transform:uppercase;font-size:.95rem;animation:tick 26s linear infinite;width:max-content}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* ============ BADGES ============ */
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-46px;position:relative;z-index:5}
+.proofcard{background:var(--card);border:var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px;text-align:center;transition:transform .18s}
+.proofcard:hover{transform:translate(-3px,-3px) rotate(-1deg)}
+.proofcard .em{font-size:1.7rem}
+.proofcard b{display:block;font-family:var(--disp);text-transform:uppercase;font-size:.82rem;margin-top:6px}
+.proofcard span{font-size:.8rem;color:var(--muted)}
+/* ============ ABOUT ============ */
+.aboutgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;margin-top:34px}
+.aboutimgs{position:relative}
+.aboutimgs img.main{border:var(--line);border-radius:24px;box-shadow:var(--sh2);transform:rotate(-1.2deg)}
+.aboutimgs img.small{position:absolute;width:46%;right:-14px;bottom:-40px;border:var(--line);border-radius:18px;box-shadow:var(--sh);transform:rotate(2.5deg)}
+.values{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.val{border:var(--line);border-radius:12px;padding:8px 14px;font-weight:700;font-size:.85rem;background:var(--card);box-shadow:var(--sh3);transition:transform .15s}
+.val:hover{transform:translateY(-3px) rotate(-2deg);background:var(--lime);color:#101223}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.stat{background:var(--card);border:var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px 10px;text-align:center}
+.stat b{font-family:var(--disp);font-size:clamp(1.6rem,3.4vw,2.4rem);display:block}
+.stat span{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+/* ============ PROGRAMMES ============ */
+#programmes{background:var(--bg-prog)}
+.progrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.procard{position:relative;background:var(--card);border:var(--line);border-radius:22px;box-shadow:var(--sh);padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .2s}
+.procard:hover{transform:translate(-4px,-4px) rotate(-.6deg)}
+.procard .chip{position:absolute;top:-16px;left:20px;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#101223;border:2px solid var(--hard);border-radius:999px;padding:6px 13px;box-shadow:var(--sh3);background:var(--lime)}
+.procard .chip.hot{background:var(--pink);color:#fff}
+.procard .chip.soon{background:var(--sun)}
+.procard .pemoji{font-size:2.2rem}
+.procard h3{font-size:1.15rem}
+.procard p{color:var(--muted);font-size:.93rem;flex:1}
+.vibes{display:flex;flex-wrap:wrap;gap:7px}
+.vibes span{font-size:.72rem;font-weight:700;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1.5px solid var(--bordc);border-radius:999px;padding:4px 10px}
+.jobs{border-top:1.5px dashed var(--bordc);padding-top:12px;font-size:.83rem}
+.jobs b{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.7rem;display:block;margin-bottom:6px;color:var(--muted)}
+.procard .btn{align-self:flex-start;padding:9px 18px;font-size:.85rem;margin-top:4px}
+/* ============ QUIZ ============ */
+#quiz{background:var(--bg-quiz)}
+.quizbox{max-width:760px;margin:40px auto 0;background:var(--card);border:var(--line);border-radius:26px;box-shadow:var(--sh2);padding:34px;position:relative;overflow:hidden}
+.qprogress{height:12px;border:var(--line);border-radius:999px;background:var(--bg);overflow:hidden;margin-bottom:26px}
+.qprogress i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));width:0;transition:width .35s;border-radius:999px}
+.qstep{display:none;animation:slidein .35s ease}
+.qstep.on{display:block}
+@keyframes slidein{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.qstep h3{font-size:clamp(1.25rem,3vw,1.7rem);margin-bottom:20px}
+.qopts{display:grid;gap:12px}
+.qopt{color:var(--ink);display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:var(--bg);border:var(--line);border-radius:16px;padding:15px 18px;font-weight:600;font-size:1rem;box-shadow:var(--sh3);transition:transform .15s,background .15s}
+.qopt:hover{transform:translate(-2px,-2px);box-shadow:var(--sh);background:var(--lime);color:#101223}
+.qopt .qe{font-size:1.5rem}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:10px}
+.qcount{font-weight:700;font-size:.85rem;color:var(--muted)}
+.result{text-align:center;padding:10px}
+.result .remoji{font-size:3.4rem;display:inline-block;animation:pulse 1.4s infinite}
+.result h3{font-size:clamp(1.5rem,4vw,2.2rem);margin:14px 0 10px}
+.result .match{display:inline-block;background:var(--lime);color:#101223;border:2px solid var(--hard);border-radius:999px;padding:6px 16px;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;box-shadow:var(--sh3);margin-bottom:14px}
+.result p{color:var(--muted);max-width:460px;margin:0 auto 22px}
+.result .rbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* ============ STEPS ============ */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:44px;counter-reset:step}
+.step{background:var(--card);border:var(--line);border-radius:20px;box-shadow:var(--sh);padding:20px 16px;position:relative;transition:transform .18s}
+.step:hover{transform:translateY(-5px)}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:var(--disp);font-size:1.5rem;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 10px;display:inline-block;margin-bottom:12px;transform:rotate(-3deg)}
+.step b{font-family:var(--disp);text-transform:uppercase;font-size:.9rem;display:block;margin-bottom:6px}
+.step p{font-size:.83rem;color:var(--muted)}
+.reqs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+.reqbox{background:var(--card);border:var(--line);border-radius:22px;box-shadow:var(--sh);padding:26px}
+.reqbox h3{font-size:1.2rem;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.reqbox ul{list-style:none;display:grid;gap:10px}
+.reqbox li{display:flex;gap:10px;font-size:.95rem;align-items:flex-start}
+.reqbox li .ic{flex:0 0 26px;height:26px;border-radius:8px;background:var(--lime);color:#101223;border:1.5px solid var(--hard);display:grid;place-items:center;font-size:.85rem}
+/* ============ GALLERY ============ */
+.galmarquee{overflow:hidden;margin-top:44px;position:relative}
+.galtrack{display:flex;gap:18px;width:max-content;animation:gal 38s linear infinite;padding:6px 0}
+.galmarquee:hover .galtrack{animation-play-state:paused}
+@keyframes gal{to{transform:translateX(-50%)}}
+.galtrack img{height:250px;width:auto;border:var(--line);border-radius:20px;box-shadow:var(--sh);object-fit:cover;transition:transform .2s}
+.galtrack img:hover{transform:scale(1.04) rotate(-1deg)}
+.galcap{margin-top:26px;text-align:center;color:var(--muted);font-weight:600;font-size:.95rem}
+/* ============ NEWS ============ */
+.newsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.newscard{background:var(--card);border:var(--line);border-radius:22px;box-shadow:var(--sh);overflow:hidden;transition:transform .2s}
+.newscard:hover{transform:translate(-4px,-4px)}
+.newscard .nimg{height:170px;object-fit:cover;width:100%;border-bottom:var(--line)}
+.newscard .nbody{padding:18px}
+.newscard .ndate{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;background:var(--sun);color:#101223;border:1.5px solid var(--hard);border-radius:999px;padding:4px 11px;display:inline-block;margin-bottom:10px}
+.newscard h3{font-size:1.05rem;margin-bottom:8px}
+.newscard p{font-size:.88rem;color:var(--muted)}
+/* ============ FAQ ============ */
+#faq{background:var(--bg-faq)}
+.faqlist{max-width:760px;margin:44px auto 0;display:grid;gap:14px}
+.faqitem{background:var(--card);border:var(--line);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+.faqitem button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;background:none;border:none;padding:18px 20px;font-size:1rem;font-weight:700;text-align:left;color:var(--ink)}
+.faqitem .arrow{flex:0 0 34px;height:34px;border-radius:11px;background:var(--lime);color:#101223;border:2px solid var(--hard);display:grid;place-items:center;font-size:1rem;transition:transform .25s}
+.faqitem .ans{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faqitem .ans p{padding:0 20px 18px;color:var(--muted);font-size:.94rem}
+.faqitem.open .arrow{transform:rotate(45deg);background:var(--pink);color:#101223}
+/* ============ CTA ============ */
+.ctaband{margin:0 20px}
+.ctainner{max-width:1160px;margin:0 auto;background:var(--purple);color:#fff;border:var(--line);border-radius:30px;box-shadow:var(--sh2);padding:60px 30px;text-align:center;position:relative;overflow:hidden}
+.ctainner::before,.ctainner::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:color-mix(in srgb,var(--lime) 60%,transparent);filter:blur(60px)}
+.ctainner::before{top:-80px;left:-60px}
+.ctainner::after{bottom:-90px;right:-60px;background:color-mix(in srgb,var(--pink) 55%,transparent)}
+.ctainner h2{font-size:clamp(2rem,5vw,3.4rem);position:relative;z-index:1}
+.ctainner p{position:relative;z-index:1;max-width:540px;margin:14px auto 28px;opacity:.92}
+.ctainner .btn{position:relative;z-index:1}
+.ctainner .btn.ink{background:#101223;color:#fff}
+/* ============ CONTACT / FOOTER ============ */
+.contactgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:44px}
+.cbox{background:var(--card);border:var(--line);border-radius:22px;box-shadow:var(--sh);padding:26px}
+.cbox h3{font-size:1.15rem;margin-bottom:16px}
+.crow{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+.crow:last-child{border-bottom:none}
+.crow .cic{flex:0 0 44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:1.2rem;border:2px solid var(--hard);background:var(--lime);box-shadow:var(--sh3)}
+.crow:nth-child(2) .cic{background:var(--mint)}
+.crow:nth-child(3) .cic{background:var(--sun)}
+.crow:nth-child(4) .cic{background:var(--sky)}
+.crow b{display:block;font-size:.95rem}
+.crow a,.crow span{font-size:.9rem;color:var(--muted);text-decoration:none;font-weight:600}
+.crow a:hover{color:var(--ink);text-decoration:underline}
+.socials{display:flex;gap:10px;margin-top:20px}
+.socials a{width:48px;height:48px;border:var(--line);border-radius:14px;display:grid;place-items:center;font-size:1.25rem;background:var(--card);box-shadow:var(--sh3);transition:transform .15s}
+.socials a:hover{transform:translate(-2px,-2px) rotate(-4deg);background:var(--lime);color:#101223}
+.mapbox iframe{width:100%;height:100%;min-height:320px;border:var(--line);border-radius:22px;box-shadow:var(--sh);filter:grayscale(20%) contrast(105%)}
+footer{background:var(--ink);color:var(--bg);padding:56px 0 28px;margin-top:90px}
+html.dark footer{background:#0B0E1A;color:var(--ink);border-top:2px solid var(--bordc)}
+.footgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px}
+.footgrid h4{font-family:var(--disp);text-transform:uppercase;font-size:.85rem;margin-bottom:14px;letter-spacing:.05em}
+.footgrid ul{list-style:none;display:grid;gap:9px}
+.footgrid a{text-decoration:none;opacity:.75;font-size:.9rem;font-weight:600}
+.footgrid a:hover{opacity:1;color:var(--lime)}
+.footlogo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.footlogo .mark{width:42px;height:42px;border-radius:13px;background:var(--lime);border:2px solid var(--bg);display:grid;place-items:center;font-size:1.25rem;transform:rotate(-4deg)}
+.footlogo b{font-family:var(--disp);text-transform:uppercase;font-size:.95rem;line-height:1.1}
+.footgrid .motto{opacity:.7;font-size:.9rem;max-width:280px}
+.footbase{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);margin-top:38px;padding-top:20px;font-size:.82rem;opacity:.75}
+/* ============ TOAST / FLOAT ============ */
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 20px;font-weight:700;font-size:.92rem;box-shadow:var(--sh);z-index:400;transition:transform .4s;max-width:min(90vw,480px);border:2px solid var(--lime)}
+#toast.show{transform:translate(-50%,0)}
+.floatapply{position:fixed;right:18px;bottom:18px;z-index:150;display:none}
+@media(min-width:721px){.floatapply{display:block}}
+.floatapply .btn{animation:floaty 3.5s ease-in-out infinite;box-shadow:var(--sh2)}
+/* ============ REVEAL ============ */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+/* ============ RESPONSIVE ============ */
+@media(max-width:960px){
+  .hero .wrap,.aboutgrid{grid-template-columns:1fr;gap:36px}
+  .progrid,.newsgrid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footgrid{grid-template-columns:1fr 1fr}
+  .contactgrid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .proof{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+  .navlinks,.navcta .btn{display:none}
+  #burger{display:grid}
+  section{padding:60px 0}
+  .progrid,.newsgrid,.reqs,.steps{grid-template-columns:1fr}
+  .proof{grid-template-columns:repeat(2,1fr);gap:12px;margin-top:-30px}
+  .proofcard{padding:12px}
+  .proofcard span{display:none}
+  .quizbox{padding:22px}
+  .ctainner{padding:44px 20px}
+  .floatcard.f1{left:2px}
+  .aboutimgs img.small{right:-6px}
+  .galtrack img{height:190px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+
+.icon{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.2em;flex:none}
+.logo .icon,.footlogo .icon{color:#101223;width:1.5em;height:1.5em}.iconbtn .icon{color:var(--ink)}
+.pemoji .icon,.em .icon{width:1.25em;height:1.25em}.qe .icon{width:1.2em;height:1.2em}
+.navlinks a:hover{color:#101223}.hero h1 .limehl{color:#101223}
+@media(max-width:1200px){.navlinks{display:none}#burger{display:grid}}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="pulse"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></div>
+  <p>Abobo Health College</p>
+</div>
+
+<!-- NAV -->
+<header id="hdr">
+  <nav aria-label="Main navigation">
+    <a class="logo" href="#top" aria-label="Abobo Health College home">
+      <span class="mark"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 10 10-6 10 6-10 6-10-6Z"/><path d="M6 12.5V17c3 2.5 9 2.5 12 0v-4.5M22 10v6"/></svg></span>
+      <span><b>Abobo Health College</b><small>Knowledge is Power</small></span>
+    </a>
+    <ul class="navlinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="programmes.html">Programmes</a></li>
+      <li><a href="programmes.html#quiz">Find Your Course</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="campus.html">Campus Life</a><a href="gallery.html">Gallery</a><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="portal.html">Student Portal</a></li>
+    </ul>
+    <div class="navcta">
+      <button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.5A8.5 8.5 0 0 1 9.5 3.2 8.5 8.5 0 1 0 20.8 14.5Z"/></svg></button>
+      <a class="btn lime" href="apply.html">Apply Now <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2 7 7 3-7 2-2 8-2-8-7-2 7-3 2-7Z"/></svg></a>
+      <button class="iconbtn" id="burger" aria-label="Open menu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </nav>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobilemenu" id="mobileMenu" aria-hidden="true">
+  <button class="iconbtn close" id="menuClose" aria-label="Close menu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <a href="index.html">Home <span>→</span></a>
+  <a href="about.html">About <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10H3V10Z"/><path d="M9 20v-7h6v7"/></svg></span></a>
+  <a href="programmes.html">Programmes <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1 8 1v14c-2-2-5-2.5-8-1V5Zm16 0c-3-1.5-6-1-8 1v14c2-2 5-2.5 8-1V5Z"/></svg></span></a>
+  <a href="programmes.html#quiz">Find Your Course <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span></a>
+  <a href="admissions.html">Admissions <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg></span></a>
+  <a href="campus.html">Campus Life <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="m8 6 1-2h6l1 2"/><circle cx="12" cy="13" r="3"/></svg></span></a>
+  <a href="contact.html">Contact <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2 2c1 2.5 2.5 4 5 5l2-2 5 2v4c0 1-1 2-2 2C10 20 4 14 3 5c0-1 1-2 2-2Z"/></svg></span></a>
+  
+  <a href="portal.html">Student Portal <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 10 10-6 10 6-10 6-10-6Z"/><path d="M6 12.5V17c3 2.5 9 2.5 12 0v-4.5M22 10v6"/></svg></span></a>
+  <a href="apply.html">Apply Now <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2 7 7 3-7 2-2 8-2-8-7-2 7-3 2-7Z"/></svg></span></a>
+</div>
+
+<main id="top"><div class="wrap" style="padding-top:45px"><p style="color:var(--muted);font-size:.85rem;font-weight:700"><a href="index.html">Home</a> / Programmes</p><h1 class="h2">Programmes</h1><p class="lead">Explore health programmes and find a path that interests you. Contact the college to confirm availability and accreditation.</p></div><section id="programmes">
+<div class="wrap">
+<div class="center rv">
+<span class="eyebrow pp"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 5c3-1.5 6-1 8 1v14c-2-2-5-2.5-8-1V5Zm16 0c-3-1.5-6-1-8 1v14c2-2 5-2.5 8-1V5Z"></path></svg> Programmes</span>
+<h2 class="h2">Pick Your Superpower.</h2>
+<p class="lead">Explore health programmes and contact the college to confirm current availability and accreditation.</p>
+</div>
+<div class="progrid">
+<div class="procard rv">
+<span class="chip"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m12 2 2 7 7 3-7 2-2 8-2-8-7-2 7-3 2-7Z"></path></svg> Accredited</span>
+<span class="pemoji"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m3 9 4-4 4 2 2-1 3 1 5 4-4 6-2-1-2 2-2-1-2 1-4-4-2-1 2-4ZM8 11l3-3c1-1 2-1 3 0l2 2"></path></svg></span>
+<h3>ND Community Health Technology</h3>
+<p>Frontline energy. Promote health, prevent disease and educate communities — from rural wards to city clinics.</p>
+<div class="vibes"><span>Health Promotion</span><span>Primary Care</span><span>Epidemiology</span></div>
+<div class="jobs"><b>You could become</b>Community Health Officer • Health Educator • NGO Field Worker</div>
+<a class="btn lime" href="apply.html">Apply →</a>
+</div>
+<div class="procard rv">
+<span class="chip"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m12 2 2 7 7 3-7 2-2 8-2-8-7-2 7-3 2-7Z"></path></svg> Accredited</span>
+<span class="pemoji"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c-4 4-4 14 0 18M12 3c4 4 4 14 0 18"></path></svg></span>
+<h3>ND Public Health Technology</h3>
+<p>Big-picture protector. Track outbreaks, analyse health data and shape policy that protects whole populations.</p>
+<div class="vibes"><span>Disease Control</span><span>Data Analysis</span><span>Policy</span></div>
+<div class="jobs"><b>You could become</b>Public Health Officer • Data Analyst • Programme Coordinator</div>
+<a class="btn lime" href="apply.html">Apply →</a>
+</div>
+<div class="procard rv">
+<span class="chip soon"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M9 3h6M10 3v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 16h8"></path></svg> Confirm availability</span>
+<span class="pemoji"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m10 3 4 4-3 3-4-4 3-3ZM9 10a5 5 0 0 0 9 4M17 10v2M5 18h14M3 21h18M8 13a6 6 0 0 0 6 5"></path></svg></span>
+<h3>ND Medical Laboratory Technology</h3>
+<p>The detective of healthcare. Diagnose with microscopes, reagents and precision — behind every diagnosis is you.</p>
+<div class="vibes"><span>Diagnostics</span><span>Microbiology</span><span>Lab Science</span></div>
+<div class="jobs"><b>You could become</b>Lab Technologist • Diagnostics Specialist • Research Assistant</div>
+<a class="btn lime" href="apply.html">Enquire →</a>
+</div>
+<div class="procard rv">
+<span class="chip soon"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 19a5 5 0 0 1 0-7l7-7a5 5 0 1 1 7 7l-7 7a5 5 0 0 1-7 0ZM8 9l7 7"></path></svg> Confirm availability</span>
+<span class="pemoji"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 19a5 5 0 0 1 0-7l7-7a5 5 0 1 1 7 7l-7 7a5 5 0 0 1-7 0ZM8 9l7 7"></path></svg></span>
+<h3>ND Pharmaceutical Technology</h3>
+<p>The medicine person. Learn drug preparation, dispensing and safety for hospitals and community pharmacies.</p>
+<div class="vibes"><span>Pharmacology</span><span>Dispensing</span><span>Patient Safety</span></div>
+<div class="jobs"><b>You could become</b>Pharmacy Technician • Dispensary Officer • Pharma Sales</div>
+<a class="btn lime" href="apply.html">Enquire →</a>
+</div>
+<div class="procard rv">
+<span class="chip"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4m4 4V8m4 8v-6"></path></svg> Available</span>
+<span class="pemoji"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4m4 4V8m4 8v-6"></path></svg></span>
+<h3>ND Health Information Management</h3>
+<p>The data brain. Manage medical records, code health data and power hospital decisions with clean information.</p>
+<div class="vibes"><span>Health Data</span><span>Records</span><span>Tech</span></div>
+<div class="jobs"><b>You could become</b>Health Info Officer • Records Administrator • Data Clerk</div>
+<a class="btn lime" href="apply.html">Apply →</a>
+</div>
+<div class="procard rv">
+<span class="chip"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 21V5h16v16M2 21h20M10 21v-5h4v5M12 7v5M9.5 9.5h5"></path></svg> Available</span>
+<span class="pemoji"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 21V5h16v16M2 21h20M10 21v-5h4v5M12 7v5M9.5 9.5h5"></path></svg></span>
+<h3>ND Health Care &amp; Services Administration</h3>
+<p>The organizer. Run health facilities smoothly — management, finance and operations for people who lead.</p>
+<div class="vibes"><span>Management</span><span>Operations</span><span>Leadership</span></div>
+<div class="jobs"><b>You could become</b>Hospital Administrator • Services Manager • Operations Lead</div>
+<a class="btn lime" href="apply.html">Apply →</a>
+</div>
+</div>
+</div>
+</section><section id="quiz">
+<div class="wrap">
+<div class="center rv">
+<span class="eyebrow"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"></path></svg> Not Sure What Fits You?</span>
+<h2 class="h2">Take the 60-Second Vibe Check.</h2>
+<p class="lead">5 quick questions. Zero wrong answers. Find the programme that matches your energy.</p>
+</div>
+<div class="quizbox rv" id="quizbox">
+<div class="qprogress"><i id="qbar"></i></div>
+<div class="qstep on" data-q="0">
+<h3>1. Pick your dream workday <svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></h3>
+<div class="qopts">
+<button class="qopt" data-p="PH:2"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c-4 4-4 14 0 18M12 3c4 4 4 14 0 18"></path></svg></span> Investigating an outbreak in the field</button>
+<button class="qopt" data-p="CH:2"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m3 9 4-4 4 2 2-1 3 1 5 4-4 6-2-1-2 2-2-1-2 1-4-4-2-1 2-4ZM8 11l3-3c1-1 2-1 3 0l2 2"></path></svg></span> Checking blood pressure at a community outreach</button>
+<button class="qopt" data-p="MLT:2"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m10 3 4 4-3 3-4-4 3-3ZM9 10a5 5 0 0 0 9 4M17 10v2M5 18h14M3 21h18M8 13a6 6 0 0 0 6 5"></path></svg></span> In the lab with microscopes &amp; test tubes</button>
+<button class="qopt" data-p="HIM:2"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4m4 4V8m4 8v-6"></path></svg></span> Behind the scenes managing health data</button>
+</div>
+</div>
+<div class="qstep" data-q="1">
+<h3>2. Your friends would describe you as…</h3>
+<div class="qopts">
+<button class="qopt" data-p="ADM:2"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3V6Z"></path></svg></span> The planner — everything organized</button>
+<button class="qopt" data-p="CH:2"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path></svg></span> The helper who always shows up</button>
+<button class="qopt" data-p="MLT:1,PH:1"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 5a3 3 0 0 0-6 0 4 4 0 0 0-2 7 4 4 0 0 0 3 6 3 3 0 0 0 5 1 3 3 0 0 0 5-1 4 4 0 0 0 3-6 4 4 0 0 0-2-7 3 3 0 0 0-6 0v14M8 9h2m4 5h2"></path></svg></span> The curious scientist</button>
+<button class="qopt" data-p="HIM:2"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Z"></path><path d="M14 3v5h5M9 12h6M9 16h6"></path></svg></span> The one who never misses a detail</button>
+</div>
+</div>
+<div class="qstep" data-q="2">
+<h3>3. Which subject do you lowkey enjoy? <svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m12 2 2 7 7 3-7 2-2 8-2-8-7-2 7-3 2-7Z"></path></svg></h3>
+<div class="qopts">
+<button class="qopt" data-p="CH:1,MLT:1"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg></span> Biology</button>
+<button class="qopt" data-p="HIM:1,PH:1"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4m4 4V8m4 8v-6"></path></svg></span> Maths / Data</button>
+<button class="qopt" data-p="PH:2"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6M9 10h.01M15 10h.01"></path></svg></span> Government / Social studies</button>
+<button class="qopt" data-p="MLT:1,PHA:1"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M9 3h6M10 3v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 16h8"></path></svg></span> Chemistry</button>
+</div>
+</div>
+<div class="qstep" data-q="3">
+<h3>4. Where do you see yourself after graduation? <svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></h3>
+<div class="qopts">
+<button class="qopt" data-p="CH:2"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3V10Z"></path><path d="M9 20v-7h6v7"></path></svg></span> Teaching communities about health</button>
+<button class="qopt" data-p="MLT:2"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 21V5h16v16M2 21h20M10 21v-5h4v5M12 7v5M9.5 9.5h5"></path></svg></span> Running tests in a hospital lab</button>
+<button class="qopt" data-p="ADM:2"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="13" rx="2" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"></path></svg></span> Managing a health facility</button>
+<button class="qopt" data-p="PH:2"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c-4 4-4 14 0 18M12 3c4 4 4 14 0 18"></path></svg></span> Working with NGOs like WHO / UNICEF</button>
+</div>
+</div>
+<div class="qstep" data-q="4">
+<h3>5. Last one — which describes you best?</h3>
+<div class="qopts">
+<button class="qopt" data-p="PH:2"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c-4 4-4 14 0 18M12 3c4 4 4 14 0 18"></path></svg></span> World-changer</button>
+<button class="qopt" data-p="CH:2"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m3 9 4-4 4 2 2-1 3 1 5 4-4 6-2-1-2 2-2-1-2 1-4-4-2-1 2-4ZM8 11l3-3c1-1 2-1 3 0l2 2"></path></svg></span> Community magnet</button>
+<button class="qopt" data-p="MLT:2"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg></span> Detail detective</button>
+<button class="qopt" data-p="PHA:2"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 19a5 5 0 0 1 0-7l7-7a5 5 0 1 1 7 7l-7 7a5 5 0 0 1-7 0ZM8 9l7 7"></path></svg></span> Medicine guru</button>
+<button class="qopt" data-p="HIM:2"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4m4 4V8m4 8v-6"></path></svg></span> Numbers person</button>
+<button class="qopt" data-p="ADM:2"><span class="qe"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m3 7 4 4 5-7 5 7 4-4-2 11H5L3 7ZM5 21h14"></path></svg></span> Born leader</button>
+</div>
+</div>
+<div class="qstep result" id="qresult">
+<div class="result">
+<span class="remoji" id="remoji"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m12 2 2 7 7 3-7 2-2 8-2-8-7-2 7-3 2-7Z"></path></svg></span>
+<span class="match">Your vibe match</span>
+<h3 id="rtitle"></h3>
+<p id="rdesc"></p>
+<div class="rbtns">
+<a class="btn ink" href="programmes.html">See Programmes</a>
+<a class="btn lime" href="apply.html">Apply Now <svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m12 2 2 7 7 3-7 2-2 8-2-8-7-2 7-3 2-7Z"></path></svg></a>
+<button class="btn" id="qretry">↻ Try Again</button>
+</div>
+</div>
+</div>
+<div class="qnav" id="qnav" style="display:none">
+<button class="btn" id="qback">← Back</button>
+<span class="qcount" id="qcount">Question 1 of 5</span>
+<span></span>
+</div>
+</div>
+</div>
+</section></main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <div class="footlogo"><span class="mark"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 10 10-6 10 6-10 6-10-6Z"/><path d="M6 12.5V17c3 2.5 9 2.5 12 0v-4.5M22 10v6"/></svg></span><b>Abobo Confluence<br>College of Health Tech</b></div>
+        <p class="motto">Knowledge is Power <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg> — Kogi Central's first private NBTE-approved college of health technology, est. 2017.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="programmes.html">Programmes</a></li>
+          <li><a href="programmes.html#quiz">Course Match Quiz</a></li>
+          <li><a href="gallery.html">Gallery</a><a href="blog.html">Blog</a></li>
+          <li><a href="campus.html#news">Campus News</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Students</h4>
+        <ul>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="apply.html">Apply Now</a></li>
+          <li><a href="portal.html">Student Portal</a></li>
+          
+          
+          <li><a href="admissions.html#faq">FAQs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:08036225899">08036225899</a> · <a href="tel:08064026771">08064026771</a> · <a href="tel:07031517787">07031517787</a></li>
+<li><a href="mailto:deputyregistrar@abobohealthcollege.edu.ng">deputyregistrar@abobohealthcollege.edu.ng</a> · <a href="mailto:admin@abobohealthcollege.edu.ng">admin@abobohealthcollege.edu.ng</a></li>
+<li><a href="contact.html">1, Old Ebira Cooperative Premises, Abobo, Okehi LGA, Kogi State</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footbase">
+      <span>© 2026 Abobo Confluence College of Health Technology. All rights reserved.</span>
+      <span>Knowledge is Power <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING APPLY -->
+<div class="floatapply">
+  <a class="btn ink" href="apply.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2 7 7 3-7 2-2 8-2-8-7-2 7-3 2-7Z"/></svg> Apply Now</a>
+</div>
+
+<!-- TOAST -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var themeBtn=document.getElementById('themeBtn');
+var ICON_SUN='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M5 5l1.5 1.5m11 11L19 19M2 12h2m16 0h2M5 19l1.5-1.5m11-11L19 5"/></svg>',ICON_MOON='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 14.5A8.5 8.5 0 0 1 9.5 3.2 8.5 8.5 0 1 0 20.8 14.5Z"/></svg>';
+function applyTheme(t){document.documentElement.classList.toggle('dark',t==='dark');themeBtn.innerHTML=t==='dark'?ICON_SUN:ICON_MOON;themeBtn.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');var meta=document.getElementById('metaTheme');if(meta)meta.content=t==='dark'?'#0E1120':'#FFFDF6';try{localStorage.setItem('abobo-theme',t)}catch(e){}}
+var saved;try{saved=localStorage.getItem('abobo-theme')}catch(e){}applyTheme(saved||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));themeBtn.addEventListener('click',function(){applyTheme(document.documentElement.classList.contains('dark')?'light':'dark')});
+var loader=document.getElementById('loader');function dismiss(){if(loader)loader.classList.add('gone')}window.addEventListener('load',function(){setTimeout(dismiss,250)});setTimeout(dismiss,1500);
+var mm=document.getElementById('mobileMenu');document.getElementById('burger').addEventListener('click',function(){mm.classList.add('open');mm.setAttribute('aria-hidden','false')});document.getElementById('menuClose').addEventListener('click',function(){mm.classList.remove('open');mm.setAttribute('aria-hidden','true')});mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');mm.setAttribute('aria-hidden','true')})});
+window.addEventListener('scroll',function(){document.getElementById('hdr').classList.toggle('solid',window.scrollY>10)},{passive:true});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});document.querySelectorAll('.rv').forEach(function(e){io.observe(e)})}else{document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})}
+document.querySelectorAll('.faqitem').forEach(function(item){var btn=item.querySelector('button'),ans=item.querySelector('.ans');btn.addEventListener('click',function(){var open=item.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');ans.style.maxHeight=open?ans.scrollHeight+'px':'0'})});
+var gal=document.getElementById('galtrack');if(gal)gal.innerHTML+=gal.innerHTML;
+var toastEl=document.getElementById('toast'),toastT;function toast(msg){if(!toastEl)return;toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},4200)}
+if(document.getElementById("quizbox")){
+/* ---------- QUIZ ---------- */
+var RESULTS={
+  CH:{e:'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 4-4 4 2 2-1 3 1 5 4-4 6-2-1-2 2-2-1-2 1-4-4-2-1 2-4ZM8 11l3-3c1-1 2-1 3 0l2 2"/></svg>',t:'ND Community Health Technology',d:'You\u2019re the frontline energy — promoting health, preventing disease and empowering communities. Think Community Health Officer, Health Educator or NGO field work. People light you up.'},
+  PH:{e:'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 4-4 14 0 18M12 3c4 4 4 14 0 18"/></svg>',t:'ND Public Health Technology',d:'You\u2019re a big-picture protector — disease surveillance, health data and policy that protects whole populations. Think Public Health Officer or Epidemiology Assistant. WHO vibes.'},
+  MLT:{e:'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3 4 4-3 3-4-4 3-3ZM9 10a5 5 0 0 0 9 4M17 10v2M5 18h14M3 21h18M8 13a6 6 0 0 0 6 5"/></svg>',t:'ND Medical Laboratory Technology',d:'You\u2019re the detective — microscopes, test tubes and precision diagnostics. Behind every correct diagnosis is someone like you. Lab coat loading…'},
+  PHA:{e:'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19a5 5 0 0 1 0-7l7-7a5 5 0 1 1 7 7l-7 7a5 5 0 0 1-7 0ZM8 9l7 7"/></svg>',t:'ND Pharmaceutical Technology',d:'You\u2019re the medicine person — drug preparation, dispensing and patient safety. Think Pharmacy Technician in hospitals and community pharmacies.'},
+  HIM:{e:'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16v-4m4 4V8m4 8v-6"/></svg>',t:'ND Health Information Management',d:'You\u2019re the data brain — medical records, coding and analytics that power hospital decisions. The healthcare world quite literally runs on people like you.'},
+  ADM:{e:'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5h16v16M2 21h20M10 21v-5h4v5M12 7v5M9.5 9.5h5"/></svg>',t:'ND Health Care & Services Administration',d:'You\u2019re the organizer — management, operations and finance. Think Hospital Administrator or Health Services Manager. You lead, things happen.'}
+};
+var qi=0,scores={},totalQ=5,history=[];
+var qsteps=document.querySelectorAll('.qstep');
+var qbar=document.getElementById('qbar'),qnav=document.getElementById('qnav'),qcount=document.getElementById('qcount');
+function addPoints(str){
+  history.push(str);
+  recompute();
+}
+function recompute(){
+  scores={};
+  history.forEach(function(h){
+    h.split(',').forEach(function(pair){
+      var p=pair.split(':');
+      scores[p[0]]=(scores[p[0]]||0)+parseInt(p[1],10);
+    });
+  });
+}
+function showQ(i){
+  qsteps.forEach(function(s){s.classList.remove('on');});
+  if(i<totalQ){
+    qsteps[i].classList.add('on');
+    qbar.style.width=(i/totalQ*100)+'%';
+    qcount.textContent='Question '+(i+1)+' of '+totalQ;
+    qnav.style.display='flex';
+    document.getElementById('qback').style.visibility=i===0?'hidden':'visible';
+  }else{
+    var best=null,bv=-1;
+    Object.keys(scores).forEach(function(k){if(scores[k]>bv){bv=scores[k];best=k;}});
+    var r=RESULTS[best]||RESULTS.CH;
+    qbar.style.width='100%';
+    qnav.style.display='none';
+    document.getElementById('remoji').innerHTML=r.e;
+    document.getElementById('rtitle').textContent=r.t;
+    document.getElementById('rdesc').textContent=r.d;
+    qsteps[totalQ].classList.add('on');
+    toast('Your match: '+r.t);
+  }
+}
+document.querySelectorAll('.qopt').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    addPoints(btn.dataset.p);
+    qi++;
+    showQ(qi);
+    var box=document.getElementById('quizbox');
+    box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+});
+document.getElementById('qback').addEventListener('click',function(){
+  if(qi===0)return;
+  qi--;
+  history.pop();
+  recompute();
+  showQ(qi);
+});
+document.getElementById('qretry').addEventListener('click',function(){
+  qi=0;scores={};history=[];
+  showQ(0);
+});
+showQ(0);
+
+}
+
+})();
+</script>
+</body>
+</html>

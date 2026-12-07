@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Curriculum | Abobo Health College</title><style>
+:root{--bg:#f7f8f3;--card:#fff;--ink:#15182a;--muted:#667085;--line:#dfe5e1;--accent:#c6f531;--soft:#f0f4e9;color-scheme:light}html.dark{--bg:#0e1120;--card:#191e31;--ink:#edf0ff;--muted:#aab4ca;--line:#353e58;--accent:#cdf64b;--soft:#242d32;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Segoe UI',system-ui,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #987fff;outline-offset:3px}[hidden]{display:none!important}.icon{width:20px;height:20px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{background:var(--card);border-bottom:1px solid var(--line);padding:18px 24px;position:sticky;top:0;z-index:10}
+.bar{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:850}
+.wrap{max-width:900px;margin:auto;padding:32px 24px 70px}
+.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(29px,4vw,38px);letter-spacing:-.04em;line-height:1.1;margin:7px 0 12px}
+h2{font-size:18px}
+.muted{color:var(--muted)}
+.notice{background:#fff3d4;color:#59410b;border:1px solid #ead7a4;border-radius:12px;padding:13px 16px;font-size:13px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:16px}
+.auth-form{display:grid;gap:13px}
+.auth-form label{display:grid;gap:5px;font-size:13px;font-weight:700}
+.auth-form input,.auth-form textarea,.auth-form select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+.auth-form textarea{min-height:120px;resize:vertical;font-family:inherit}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:10px;padding:10px 15px;background:var(--ink);color:var(--bg);font-weight:750;text-decoration:none}
+.btn.accent{background:var(--accent);color:#17200a}
+.btn.soft{background:var(--soft);color:var(--ink)}
+.btn.small{font-size:12px;padding:8px 11px}
+.msg{font-size:13px;color:var(--muted);min-height:1.4em;margin:12px 0}
+.msg.error{color:#b83247}
+.msg.ok{color:#2a7a2a}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 12px}
+.curr-row{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.curr-info{flex:1;min-width:0}
+.curr-info b{display:block;font-size:14px}
+.curr-info small{color:var(--muted);font-size:12px}
+.curr-preview{color:var(--muted);font-size:12px;margin-top:4px;max-height:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.curr-actions{display:flex;gap:6px;flex:none}
+.empty{text-align:center;padding:35px 20px;color:var(--muted)}
+@media(max-width:650px){.wrap{padding:25px 16px}.top{padding:15px 16px}}
+</style></head><body><header class="top"><div class="bar"><span class="brand">ABOBO HEALTH · CURRICULUM</span><a href="index.html" style="font-size:13px;font-weight:700;color:inherit;text-decoration:none">← Back to site</a></div></header><main class="wrap"><div class="eyebrow">Restricted — staff & admin</div><h1>Curriculum management.</h1><p class="muted">Add and manage course curriculum content used by the AI to generate CBT practice questions for students.</p><div class="notice"><strong>Curriculum is fetched from NBTE online.</strong> Curriculum content for accredited programmes is automatically fetched from the National Board for Technical Education (NBTE) official curriculum register and cached here. Staff can also add or edit curriculum manually — NBTE-sourced entries are tagged and identified by their source URL. This page is not linked from public navigation and requires a staff or admin account.</div>
+<section class="card" id="authSection"><h2>Sign in</h2><p class="muted" style="font-size:13px;margin-top:8px">Use your staff or admin account to manage curriculum.</p><form id="loginForm" class="auth-form" method="post" action="/auth-disabled"><label>Email address<input id="loginEmail" type="email" autocomplete="username" required></label><label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label><button class="btn accent" type="submit">Sign in</button></form><p class="msg" id="loginMsg" role="status"></p></section>
+<section id="appSection" hidden>
+<div class="card"><h2 id="formHeading">Add curriculum</h2><p class="muted" style="font-size:13px;margin-top:8px">Enter the course name and the syllabus/curriculum content. The AI uses this content to generate relevant CBT questions. NBTE-sourced curriculum is fetched automatically when a student requests CBT questions — manual entries complement or override this.</p><form id="currForm" class="auth-form" style="margin-top:16px"><label>Course name<input id="courseName" type="text" maxlength="120" placeholder="e.g. Anatomy and Physiology" required></label><label>Curriculum content<textarea id="courseContent" maxlength="20000" placeholder="Enter the course syllabus, topics, key concepts, and learning outcomes. The AI will use this to generate relevant questions."></textarea></label><button class="btn accent" type="submit" id="saveBtn">Save curriculum</button></form><p class="msg" id="formMsg" role="status"></p></div>
+<div class="toolbar"><h2>Curriculum entries</h2><button class="btn soft small" id="refresh" type="button">Refresh</button></div><div id="currList"></div><p class="empty" id="currEmpty" hidden>No curriculum entries yet. Add one above.</p></section>
+<p class="footer muted" style="font-size:12px;margin-top:18px">Curriculum content is stored in Supabase and used as context for AI CBT question generation.</p></main>
+<script src="auth-client.js"></script><script>
+(function(){'use strict';
+var theme=document.getElementById('theme');
+function setTheme(d){document.documentElement.classList.toggle('dark',d);try{localStorage.setItem('abobo-theme',d?'dark':'light')}catch(e){}}
+var saved;try{saved=localStorage.getItem('abobo-theme')}catch(e){}
+setTheme(saved?saved==='dark':window.matchMedia('(prefers-color-scheme:dark)').matches);
+function msg(el,text,type){el.textContent=text;el.className='msg'+(type?' '+type:'')}
+function showApp(on){document.getElementById('authSection').hidden=on;document.getElementById('appSection').hidden=!on}
+function escapeHtml(text){var d=document.createElement('div');d.textContent=text;return d.innerHTML}
+async function checkAccess(){try{var staff=await AboboAuth.isStaff().catch(function(){return false});var admin=await AboboAuth.isAdmin().catch(function(){return false});if(staff||admin){showApp(true);await loadList()}else{showApp(false);msg(document.getElementById('loginMsg'),'Staff or admin access required.','error')}}catch(e){showApp(false);msg(document.getElementById('loginMsg'),e.message,'error')}}
+document.getElementById('loginForm').addEventListener('submit',async function(e){e.preventDefault();var b=e.currentTarget.querySelector('button');b.disabled=true;msg(document.getElementById('loginMsg'),'Signing in…');try{await AboboAuth.login(document.getElementById('loginEmail').value.trim(),document.getElementById('loginPassword').value);document.getElementById('loginPassword').value='';await checkAccess();msg(document.getElementById('loginMsg'),'','');}catch(err){msg(document.getElementById('loginMsg'),err.message,'error')}finally{b.disabled=false}});
+async function loadList(){var list=document.getElementById('currList'),empty=document.getElementById('currEmpty');try{var rows=await AboboAuth.curriculumList();list.replaceChildren();empty.hidden=rows.length>0;rows.forEach(function(r){var row=document.createElement('div');row.className='curr-row';var info=document.createElement('div');info.className='curr-info';var title=document.createElement('b');title.textContent=r.course_name;var meta=document.createElement('small');var srcTag=r.source==='nbte'?' · <span style="color:#2a7a2a;font-weight:700">NBTE</span>':' · <span style="color:var(--muted)">manual</span>';meta.innerHTML='Updated: '+new Date(r.updated_at).toLocaleString()+' · '+r.content.length+' chars'+srcTag;var srcUrl=document.createElement('div');srcUrl.className='curr-preview';if(r.source_url){srcUrl.innerHTML='Source: <a href="'+escapeHtml(r.source_url)+'" target="_blank" rel="noopener" style="color:var(--accent)">'+escapeHtml(r.source_url)+'</a>';}else{srcUrl.textContent='Source: manual entry';}var preview=document.createElement('div');preview.className='curr-preview';preview.textContent=r.content.slice(0,120);info.append(title,meta,srcUrl,preview);var actions=document.createElement('div');actions.className='curr-actions';var edit=document.createElement('button');edit.className='btn soft small';edit.type='button';edit.textContent='Edit';edit.onclick=function(){document.getElementById('courseName').value=r.course_name;document.getElementById('courseContent').value=r.content;document.getElementById('formHeading').textContent='Edit: '+r.course_name;document.getElementById('saveBtn').textContent='Update curriculum';window.scrollTo({top:0,behavior:'smooth'})};var del=document.createElement('button');del.className='btn small';del.type='button';del.textContent='Delete';del.style.background='#bd3447';del.style.color='#fff';del.onclick=async function(){if(!confirm('Delete curriculum for '+r.course_name+'?'))return;del.disabled=true;try{await AboboAuth.curriculumDelete(r.id);await loadList()}catch(e){msg(document.getElementById('formMsg'),e.message,'error');del.disabled=false}};actions.append(edit,del);row.append(info,actions);list.appendChild(row)})}catch(e){msg(document.getElementById('formMsg'),'Could not load curriculum: '+e.message,'error')}}
+document.getElementById('refresh').onclick=loadList;
+document.getElementById('currForm').addEventListener('submit',async function(e){e.preventDefault();var b=document.getElementById('saveBtn'),f=document.getElementById('formMsg');var course=document.getElementById('courseName').value.trim(),content=document.getElementById('courseContent').value.trim();if(!course||!content){msg(f,'Enter both a course name and curriculum content.','error');return}b.disabled=true;msg(f,'Saving…');try{await AboboAuth.curriculumSave(course,content);document.getElementById('courseContent').value='';document.getElementById('formHeading').textContent='Add curriculum';document.getElementById('saveBtn').textContent='Save curriculum';msg(f,'Curriculum saved.','ok');await loadList()}catch(err){msg(f,err.message,'error')}finally{b.disabled=false}});
+if(AboboAuth.get()){checkAccess()}
+})();
+</script></body></html>

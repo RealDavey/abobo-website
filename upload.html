@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Image Uploads | Abobo Health College</title><style>
+:root{--bg:#f7f8f3;--card:#fff;--ink:#15182a;--muted:#667085;--line:#dfe5e1;--accent:#c6f531;--soft:#f0f4e9;color-scheme:light}html.dark{--bg:#0e1120;--card:#191e31;--ink:#edf0ff;--muted:#aab4ca;--line:#353e58;--accent:#cdf64b;--soft:#242d32;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Segoe UI',system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #987fff;outline-offset:3px}[hidden]{display:none!important}
+.top{background:var(--card);border-bottom:1px solid var(--line);padding:18px 24px;position:sticky;top:0;z-index:10}
+.bar{max-width:960px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:850}
+.wrap{max-width:960px;margin:auto;padding:32px 24px 70px}
+.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(29px,4vw,38px);letter-spacing:-.04em;line-height:1.1;margin:7px 0 12px}
+h2{font-size:18px}
+.muted{color:var(--muted)}
+.notice{background:#fff3d4;color:#59410b;border:1px solid #ead7a4;border-radius:12px;padding:13px 16px;font-size:13px;margin:18px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:20px}
+.upload-label{display:flex;align-items:center;gap:10px;font-weight:850;font-size:15px;margin-bottom:4px}
+.upload-label .badge{font-size:10px;font-weight:800;background:var(--soft);color:var(--ink);padding:2px 7px;border-radius:6px;letter-spacing:.04em}
+.upload-desc{color:var(--muted);font-size:12.5px;margin-bottom:14px}
+.dropzone{border:2px dashed var(--line);border-radius:12px;text-align:center;padding:22px 14px;background:var(--bg);cursor:pointer;transition:border-color .15s,background .15s}
+.dropzone:hover,.dropzone.dragover{border-color:var(--accent);background:var(--soft)}
+.dropzone .icon{width:28px;height:28px;margin:0 auto 8px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dropzone p{font-size:12.5px;color:var(--muted);margin:4px 0}
+.filelabel{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:9px 13px;font-size:12.5px;font-weight:750;background:var(--soft);cursor:pointer;margin-top:10px}
+.filelabel:hover{filter:brightness(.96)}
+.filelabel input{position:absolute;opacity:0;width:1px;height:1px}
+.file-state{font-size:12.5px;color:var(--muted);margin-top:10px;min-height:1.4em}
+.desc-input{width:100%;margin-top:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:13px;font-family:inherit}
+.desc-input:focus{outline:none;border-color:var(--accent);background:var(--card)}
+.file-state.ok{color:#2a7a2a;font-weight:700}
+.file-state.error{color:#b83247;font-weight:700}
+.preview{max-width:100%;max-height:160px;border-radius:8px;margin-top:10px;display:block;margin-left:auto;margin-right:auto}
+.msg{font-size:13px;color:var(--muted);min-height:1.4em;margin:14px 0}
+.msg.error{color:#b83247}
+.msg.ok{color:#2a7a2a}
+.list{margin-top:26px}
+.list h2{margin-bottom:12px}
+.list .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.file-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:13px}
+.file-row img{width:48px;height:48px;object-fit:cover;border-radius:8px;background:var(--soft);flex:none}
+.file-row .info{flex:1;min-width:0}
+.file-row .info b{display:block;font-size:14px}
+.file-row .info small{color:var(--muted)}
+.file-row .type{font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:2px}
+.file-row a{color:var(--accent);text-decoration:none;font-weight:750;white-space:nowrap}
+.file-row a:hover{text-decoration:underline}
+.empty{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+.refresh{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:12px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{padding:25px 16px}.top{padding:15px 16px}}
+</style></head><body><header class="top"><div class="bar"><span class="brand">ABOBO HEALTH · IMAGE UPLOADS</span><a href="index.html" style="font-size:13px;font-weight:700;color:inherit;text-decoration:none">← Back to site</a></div></header><main class="wrap"><div class="eyebrow">Temporary upload space</div><h1>Upload school images.</h1><p class="muted">Pick the image type below, upload the photo you took for it, and add a short description. Each type is labelled so the photos are easy to identify when wired into the site.</p><div class="notice"><strong>How this works.</strong> This is a temporary page for you to send real school photos through. Upload each photo to the matching image type below — the type name tells you what the photo should show. Add a description (e.g. who is in it, when it was taken) to help identify each file. Files are stored on the preview server and listed at the bottom with their description; I will collect them from here and place them into the site pages.</div><div class="grid">
+
+<section class="card"><div class="upload-label"><svg class="icon" style="width:20px;height:20px"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>School gate <span class="badge">gate</span></div><p class="upload-desc">Photos of the main school gate, entrance arch, or gate sign.</p><div class="dropzone" id="dropzone-gate"><svg class="icon"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></svg><p><strong>Click or drop</strong> to upload</p><p class="muted">JPEG, PNG, WebP up to 10 MB</p></div><input type="file" id="fileInput-gate" accept="image/jpeg,image/png,image/webp" hidden><input type="text" class="desc-input" id="desc-gate" placeholder="Add a description (e.g. who is in it, when it was taken)" maxlength="200">
+<p class="file-state" id="state-gate"></p><img class="preview" id="preview-gate" alt="" hidden></section>
+
+<section class="card"><div class="upload-label"><svg class="icon" style="width:20px;height:20px"><path d="M3 21h18M5 21V8l7-5 7 5v13"/></svg>Main building <span class="badge">building</span></div><p class="upload-desc">Front view of the main college building from outside.</p><div class="dropzone" id="dropzone-building"><svg class="icon"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></svg><p><strong>Click or drop</strong> to upload</p><p class="muted">JPEG, PNG, WebP up to 10 MB</p></div><input type="file" id="fileInput-building" accept="image/jpeg,image/png,image/webp" hidden><input type="text" class="desc-input" id="desc-building" placeholder="Add a description (e.g. who is in it, when it was taken)" maxlength="200">
+<p class="file-state" id="state-building"></p><img class="preview" id="preview-building" alt="" hidden></section>
+
+<section class="card"><div class="upload-label"><svg class="icon" style="width:20px;height:20px"><path d="M3 12h18M3 6h18M3 18h18"/></svg>Campus courtyard <span class="badge">courtyard</span></div><p class="upload-desc">Open courtyard, grounds, gardens, or walkways on campus.</p><div class="dropzone" id="dropzone-courtyard"><svg class="icon"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></svg><p><strong>Click or drop</strong> to upload</p><p class="muted">JPEG, PNG, WebP up to 10 MB</p></div><input type="file" id="fileInput-courtyard" accept="image/jpeg,image/png,image/webp" hidden><input type="text" class="desc-input" id="desc-courtyard" placeholder="Add a description (e.g. who is in it, when it was taken)" maxlength="200">
+<p class="file-state" id="state-courtyard"></p><img class="preview" id="preview-courtyard" alt="" hidden></section>
+
+<section class="card"><div class="upload-label"><svg class="icon" style="width:20px;height:20px"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/></svg>Laboratory <span class="badge">lab</span></div><p class="upload-desc">Laboratory room, lab benches, or practical room interior.</p><div class="dropzone" id="dropzone-lab"><svg class="icon"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></svg><p><strong>Click or drop</strong> to upload</p><p class="muted">JPEG, PNG, WebP up to 10 MB</p></div><input type="file" id="fileInput-lab" accept="image/jpeg,image/png,image/webp" hidden><input type="text" class="desc-input" id="desc-lab" placeholder="Add a description (e.g. who is in it, when it was taken)" maxlength="200">
+<p class="file-state" id="state-lab"></p><img class="preview" id="preview-lab" alt="" hidden></section>
+
+<section class="card"><div class="upload-label"><svg class="icon" style="width:20px;height:20px"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Lab equipment <span class="badge">equipment</span></div><p class="upload-desc">Close-ups of microscopes, instruments, or lab equipment.</p><div class="dropzone" id="dropzone-equipment"><svg class="icon"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></svg><p><strong>Click or drop</strong> to upload</p><p class="muted">JPEG, PNG, WebP up to 10 MB</p></div><input type="file" id="fileInput-equipment" accept="image/jpeg,image/png,image/webp" hidden><input type="text" class="desc-input" id="desc-equipment" placeholder="Add a description (e.g. who is in it, when it was taken)" maxlength="200">
+<p class="file-state" id="state-equipment"></p><img class="preview" id="preview-equipment" alt="" hidden></section>
+
+<section class="card"><div class="upload-label"><svg class="icon" style="width:20px;height:20px"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>Students in scrubs <span class="badge">scrubs</span></div><p class="upload-desc">Students in lab coats or scrubs during a practical session.</p><div class="dropzone" id="dropzone-scrubs"><svg class="icon"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></svg><p><strong>Click or drop</strong> to upload</p><p class="muted">JPEG, PNG, WebP up to 10 MB</p></div><input type="file" id="fileInput-scrubs" accept="image/jpeg,image/png,image/webp" hidden><input type="text" class="desc-input" id="desc-scrubs" placeholder="Add a description (e.g. who is in it, when it was taken)" maxlength="200">
+<p class="file-state" id="state-scrubs"></p><img class="preview" id="preview-scrubs" alt="" hidden></section>
+
+<section class="card"><div class="upload-label"><svg class="icon" style="width:20px;height:20px"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>Community outreach <span class="badge">outreach</span></div><p class="upload-desc">Community health outreach activity or field programme.</p><div class="dropzone" id="dropzone-outreach"><svg class="icon"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></svg><p><strong>Click or drop</strong> to upload</p><p class="muted">JPEG, PNG, WebP up to 10 MB</p></div><input type="file" id="fileInput-outreach" accept="image/jpeg,image/png,image/webp" hidden><input type="text" class="desc-input" id="desc-outreach" placeholder="Add a description (e.g. who is in it, when it was taken)" maxlength="200">
+<p class="file-state" id="state-outreach"></p><img class="preview" id="preview-outreach" alt="" hidden></section>
+
+<section class="card"><div class="upload-label"><svg class="icon" style="width:20px;height:20px"><path d="M2 3h20v14H2zM2 21h20M8 3v14M16 3v14"/></svg>Lecture session <span class="badge">lecture</span></div><p class="upload-desc">Interactive lecture, class in session, or lecture hall.</p><div class="dropzone" id="dropzone-lecture"><svg class="icon"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></svg><p><strong>Click or drop</strong> to upload</p><p class="muted">JPEG, PNG, WebP up to 10 MB</p></div><input type="file" id="fileInput-lecture" accept="image/jpeg,image/png,image/webp" hidden><input type="text" class="desc-input" id="desc-lecture" placeholder="Add a description (e.g. who is in it, when it was taken)" maxlength="200">
+<p class="file-state" id="state-lecture"></p><img class="preview" id="preview-lecture" alt="" hidden></section>
+
+<section class="card"><div class="upload-label"><svg class="icon" style="width:20px;height:20px"><path d="M3 21h18M5 21V9l7-4 7 4v12M9 21v-5h6v5"/></svg>Campus life <span class="badge">campus</span></div><p class="upload-desc">Students around campus, campus atmosphere, after-class scenes.</p><div class="dropzone" id="dropzone-campus"><svg class="icon"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></svg><p><strong>Click or drop</strong> to upload</p><p class="muted">JPEG, PNG, WebP up to 10 MB</p></div><input type="file" id="fileInput-campus" accept="image/jpeg,image/png,image/webp" hidden><input type="text" class="desc-input" id="desc-campus" placeholder="Add a description (e.g. who is in it, when it was taken)" maxlength="200">
+<p class="file-state" id="state-campus"></p><img class="preview" id="preview-campus" alt="" hidden></section>
+
+</div><p class="msg" id="msg" role="status" aria-live="polite"></p><div class="list"><button class="refresh" id="refresh" type="button">Refresh list</button><h2>Uploaded files</h2><p class="sub">Each file shows the image type it was uploaded under, so you can confirm the right photo went to the right place.</p><div id="fileList"></div></div></main><script>
+(function(){'use strict';
+var types=[
+{id:'gate',label:'School gate'},
+{id:'building',label:'Main building'},
+{id:'courtyard',label:'Campus courtyard'},
+{id:'lab',label:'Laboratory'},
+{id:'equipment',label:'Lab equipment'},
+{id:'scrubs',label:'Students in scrubs'},
+{id:'outreach',label:'Community outreach'},
+{id:'lecture',label:'Lecture session'},
+{id:'campus',label:'Campus life'}
+];
+var labelMap={};
+types.forEach(function(t){labelMap[t.id]=t.label});
+var stateEl={},previewEl={};
+types.forEach(function(t){
+stateEl[t.id]=document.getElementById('state-'+t.id);
+previewEl[t.id]=document.getElementById('preview-'+t.id);
+});
+var msgEl=document.getElementById('msg');
+var msgTimer=null;
+function msg(text,type){msgEl.textContent=text;msgEl.className='msg'+(type?' '+type:'');if(msgTimer)clearTimeout(msgTimer);if(text)msgTimer=setTimeout(function(){msgEl.textContent='';msgEl.className='msg'},4000)}
+function setupDrop(id){
+var drop=document.getElementById('dropzone-'+id);
+var input=document.getElementById('fileInput-'+id);
+drop.onclick=function(){input.click()};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('dragover')};
+drop.ondragleave=function(){drop.classList.remove('dragover')};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('dragover');if(e.dataTransfer.files.length)handleFile(id,e.dataTransfer.files[0])};
+input.onchange=function(){if(input.files.length)handleFile(id,input.files[0])};
+}
+types.forEach(function(t){setupDrop(t.id)});
+function handleFile(id,f){
+if(f.size>10*1024*1024){stateEl[id].textContent='File too large. Max 10 MB.';stateEl[id].className='file-state error';return}
+if(!['image/jpeg','image/png','image/webp'].includes(f.type)){stateEl[id].textContent='Choose a JPEG, PNG, or WebP image.';stateEl[id].className='file-state error';return}
+stateEl[id].textContent='Selected: '+f.name+' — uploading…';
+stateEl[id].className='file-state';
+previewEl[id].src=URL.createObjectURL(f);
+previewEl[id].hidden=false;
+var fd=new FormData();
+fd.append('file',f);
+fd.append('label',id);
+var descInput=document.getElementById('desc-'+id);
+var descVal=descInput?descInput.value.trim():'';
+if(descVal)fd.append('description',descVal);
+fetch('/api/upload',{method:'POST',body:fd}).then(function(r){return r.json().then(function(d){return{ok:r.ok,data:d}})}).then(function(res){
+if(res.ok){stateEl[id].textContent='Uploaded to '+labelMap[id]+'.';stateEl[id].className='file-state ok';msg('Uploaded to '+labelMap[id]+'.','ok');loadFiles()}
+else{stateEl[id].textContent='Upload failed: '+(res.data.error||'unknown');stateEl[id].className='file-state error';msg('Upload failed.','error')}
+}).catch(function(){stateEl[id].textContent='Upload failed. Check connection.';stateEl[id].className='file-state error';msg('Upload failed.','error')});
+}
+async function loadFiles(){
+try{
+var r=await fetch('/api/uploads',{cache:'no-store'});
+var d=await r.json();
+var list=document.getElementById('fileList');
+list.replaceChildren();
+if(!d.files||!d.files.length){var p=document.createElement('p');p.className='empty';p.textContent='No files uploaded yet.';list.appendChild(p);return}
+d.files.forEach(function(f){
+var row=document.createElement('div');row.className='file-row';
+var img=document.createElement('img');img.src='/api/uploads/'+encodeURIComponent(f.name);img.alt=f.name;img.onerror=function(){img.style.visibility='hidden'};
+var info=document.createElement('div');info.className='info';
+var type=document.createElement('span');type.className='type';type.textContent=labelMap[f.label]||f.label||'—';
+var name=document.createElement('b');name.textContent=f.name;
+var meta=document.createElement('small');meta.textContent=(f.size/1024).toFixed(0)+' KB · '+new Date(f.modified).toLocaleString();
+if(f.description){var ds=document.createElement('small');ds.textContent='“'+f.description+'”';ds.style.color='var(--ink)';ds.style.display='block';ds.style.marginTop='3px';info.append(ds)}
+info.append(type,name,meta);
+var a=document.createElement('a');a.href='/api/uploads/'+encodeURIComponent(f.name);a.textContent='View';a.target='_blank';a.rel='noopener';
+row.append(img,info,a);
+list.appendChild(row);
+});
+}catch(e){msg('Could not load file list.','error')}
+}
+document.getElementById('refresh').onclick=loadFiles;
+loadFiles();
+})();
+</script></body></html>

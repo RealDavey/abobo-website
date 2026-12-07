@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fffdf6"><title>Gallery | Abobo Health College</title>
+<style>
+:root{--bg:#fffdf6;--card:#fff;--ink:#101223;--muted:#596076;--line:#d9dce4;--accent:#c6f531;--soft:#f0f4df}html.dark{--bg:#0e1120;--card:#191e31;--ink:#edf0ff;--muted:#b3bbd2;--line:#3a4166;--accent:#cdf64b;--soft:#222d2e;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Segoe UI',system-ui,sans-serif}a{color:inherit}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #8c70ff;outline-offset:2px}.top{background:var(--card);border-bottom:1px solid var(--line)}.nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:18px 22px;gap:14px}.brand{font-weight:850;text-decoration:none;line-height:1.1}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em;margin-top:4px}.nav-links{display:flex;align-items:center;gap:20px;font-size:14px;font-weight:700}.nav-links a{text-decoration:none}.theme{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 11px}.wrap{max-width:1100px;margin:auto;padding:42px 22px 80px}.crumb{font-size:13px;font-weight:700;color:var(--muted)}h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.04em;line-height:1.05;margin:16px 0}.lead{color:var(--muted);max-width:680px;margin:0 0 28px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}.filter{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;box-shadow:0 2px 0 var(--line)}.filter:hover{border-color:var(--accent)}.filter.on{background:var(--accent);color:#101223;border-color:#101223}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.tile{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 4px 14px #11121a0b;cursor:pointer;transition:transform .18s,box-shadow .18s}.tile:hover{transform:translateY(-4px);box-shadow:0 12px 28px #11121a1a}.tile img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .3s}.tile:hover img{transform:scale(1.05)}.tile .cap{padding:12px 14px}.tile .cap b{font-weight:750;font-size:14px;display:block}.tile .cap small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}.tile .badge{position:absolute;top:10px;left:10px;background:rgba(16,18,35,.78);color:#fff;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:5px 10px;border-radius:999px}
+.empty{padding:50px;text-align:center;color:var(--muted)}
+.upcoming{margin-bottom:40px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 4px 14px #11121a0b;overflow:hidden}.up-head{display:flex;align-items:center;gap:12px;padding:18px 20px;background:var(--soft);border-bottom:1px solid var(--line)}.up-head .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #c6f53133;flex:none;animation:pulse 2s infinite}@keyframes pulse{0%,100%{box-shadow:0 0 0 4px #c6f53133}50%{box-shadow:0 0 0 8px #c6f5311f}}.up-head h2{font-size:1.15rem;margin:0}.up-head small{color:var(--muted);font-size:12px}.up-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}.up-card{padding:20px;background:var(--card)}.up-card .up-date{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--purple);margin-bottom:8px}.up-card b{display:block;font-size:15px;margin-bottom:6px}.up-card p{font-size:13px;color:var(--muted);margin:0}
+@media(max-width:760px){.up-grid{grid-template-columns:1fr}}
+.lb{position:fixed;inset:0;background:rgba(8,10,20,.92);display:none;align-items:center;justify-content:center;z-index:300;padding:24px}.lb.on{display:flex}.lb img{max-width:92vw;max-height:86vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}.lb .close{position:absolute;top:18px;right:22px;background:none;border:none;color:#fff;font-size:32px;line-height:1;cursor:pointer}.lb .lc{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#fff}.lb .lc b{display:block;font-size:18px}.lb .lc small{color:#cbd0e0}
+.footbase{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:38px;padding-top:20px;font-size:12px;color:var(--muted)}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr;gap:12px}.tile img{height:170px}.nav-links a:not(.back){display:none}.wrap{padding-top:28px}}
+</style></head><body><header class="top"><nav class="nav" aria-label="Main navigation"><a class="brand" href="index.html">ABOBO HEALTH<small>KNOWLEDGE IS POWER</small></a><div class="nav-links"><a class="back" href="index.html">Home</a><a href="about.html">About</a><a href="campus.html">Campus</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a><a href="portal.html">Student portal</a><button class="theme" id="theme" type="button" aria-label="Switch colour theme">Theme</button></div></nav></header>
+<main class="wrap"><div class="crumb"><a href="index.html">Home</a> / Gallery</div><h1>Campus gallery.</h1><p class="lead">A look around Abobo Confluence College of Health Technology — our facilities, laboratories, students and community work. Click any photo to view it full-size.</p>
+<div class="upcoming">
+<div class="up-head"><span class="dot"></span><h2>Upcoming activities</h2><small>What's coming up at the college</small></div>
+<div class="up-grid">
+<div class="up-card"><div class="up-date">This December</div><b>Health Fair &amp; Free Medical Outreach</b><p>Free health screenings, education and consultations for residents of nearby communities, led by students and faculty.</p></div>
+<div class="up-card"><div class="up-date">Forthcoming</div><b>Workshop on Disease Prevention &amp; Control</b><p>A college-hosted workshop on strategies for preventing and controlling disease in the community.</p></div>
+<div class="up-card"><div class="up-date">New session</div><b>Academic session open</b><p>The new academic session is underway across all ND programmes. Prospective students can apply for admission.</p></div>
+</div>
+</div>
+<div class="filters" id="filters">
+<button class="filter on" data-cat="all">All</button>
+<button class="filter" data-cat="facilities">Facilities</button>
+<button class="filter" data-cat="lab">Laboratory</button>
+<button class="filter" data-cat="students">Students</button>
+<button class="filter" data-cat="community">Community</button>
+</div>
+<div class="grid" id="grid"></div>
+<p class="empty" id="empty" hidden>No photos in this category.</p></main>
+<div class="lb" id="lb" aria-hidden="true"><button class="close" id="lbClose" aria-label="Close">×</button><img id="lbImg" src="" alt=""><div class="lc"><b id="lbTitle"></b><small id="lbCat"></small></div></div>
+<footer><div class="wrap"><div class="footbase"><span>© 2026 Abobo Confluence College of Health Technology. All rights reserved.</span><span>Knowledge is Power</span></div></div></footer>
+<script>
+(function(){var theme=document.getElementById('theme');function set(d){document.documentElement.classList.toggle('dark',d);theme.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');theme.textContent=d?'Light mode':'Dark mode';try{localStorage.setItem('abobo-theme',d?'dark':'light')}catch(e){}}var t;try{t=localStorage.getItem('abobo-theme')}catch(e){}set(t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches);theme.onclick=function(){set(!document.documentElement.classList.contains('dark'))};
+
+var photos=[
+{cat:'facilities',badge:'Facilities',img:'/img/building_1000608969.jpg',title:'Main college building',cap:'The main college building'},
+{cat:'facilities',badge:'Facilities',img:'/img/campus-courtyard.jpg',title:'Campus courtyard',cap:'Open campus courtyard and grounds'},
+{cat:'facilities',badge:'Facilities',img:'/img/gate_1000608965.jpg',title:'School gate',cap:'The main school entrance'},
+{cat:'lab',badge:'Laboratory',img:'/img/campus-lab.jpg',title:'Laboratory practical',cap:'Hands-on laboratory practical session'},
+{cat:'lab',badge:'Laboratory',img:'/img/about-microscopes.jpg',title:'Students with microscopes',cap:'Students practising with microscopes'},
+{cat:'lab',badge:'Laboratory',img:'/img/equipment_1000608970.jpg',title:'Lab equipment',cap:'Laboratory instruments and equipment'},
+{cat:'students',badge:'Students',img:'/img/hero-scrubs.jpg',title:'Students in scrubs',cap:'Health students in scrubs'},
+{cat:'students',badge:'Students',img:'/img/campus-life.jpg',title:'Students on campus',cap:'Students around campus after class'},
+{cat:'students',badge:'Students',img:'/img/scrubs_1000608966.jpg',title:'Practical session',cap:'Students in scrubs during a practical'},
+{cat:'community',badge:'Community',img:'/img/about-outreach.jpg',title:'Community outreach',cap:'Community health outreach activity'},
+{cat:'community',badge:'Community',img:'/img/campus-outreach.jpg',title:'Outreach programme',cap:'Health outreach in the community'},
+{cat:'community',badge:'Community',img:'/img/campus-lecture.jpg',title:'Lecture session',cap:'Interactive lecture in session'}
+];
+var grid=document.getElementById('grid'),empty=document.getElementById('empty');
+function render(cat){grid.replaceChildren();var shown=0;photos.forEach(function(p){if(cat==='all'||p.cat===cat){var t=document.createElement('div');t.className='tile';t.innerHTML='<span class="badge">'+p.badge+'</span><img src="'+p.img+'" alt="'+p.title+'" loading="lazy"><div class="cap"><b>'+p.title+'</b><small>'+p.cap+'</small></div>';t.onclick=function(){openLb(p)};grid.appendChild(t);shown++}});empty.hidden=shown>0}
+document.getElementById('filters').addEventListener('click',function(e){var b=e.target.closest('.filter');if(!b)return;document.querySelectorAll('.filter').forEach(function(f){f.classList.remove('on')});b.classList.add('on');render(b.dataset.cat)});
+var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbTitle=document.getElementById('lbTitle'),lbCat=document.getElementById('lbCat');
+function openLb(p){lbImg.src=p.img;lbImg.alt=p.title;lbTitle.textContent=p.title;lbCat.textContent=p.cap;lb.classList.add('on');lb.setAttribute('aria-hidden','false')}
+function closeLb(){lb.classList.remove('on');lb.setAttribute('aria-hidden','true');lbImg.src=''}
+document.getElementById('lbClose').onclick=closeLb;lb.onclick=function(e){if(e.target===lb)closeLb()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))closeLb()});
+render('all');
+})();
+</script></body></html>
